@@ -1,7 +1,7 @@
 /* 마선생얼큰국밥 리뷰 답글 도우미 - 오프라인 열기 도우미 (2.0)
  * 같은 폴더 기준 상대 경로(./)만 사용해 GitHub Pages 하위 주소에서도 동작합니다.
  */
-var CACHE_NAME = 'msgukbap-review-free-v2';
+var CACHE_NAME = 'msgukbap-review-free-v3';
 var OLD_CACHE_PREFIX = 'msgukbap-review-free-';
 var ASSETS = [
   './',

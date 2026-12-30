@@ -254,18 +254,32 @@ body.font-large .bar-val, body.font-large .bar-label { font-size: 13px; }
 .btn-primary:active { transform: scale(0.98); }
 .btn-primary.done { background: var(--green); box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25); }
 .btn-primary svg { width: 20px; height: 20px; flex: none; }
-.site-link {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  margin-top: 12px; padding: 12px 14px; min-height: 56px; text-decoration: none; color: var(--text);
+/* ---------- 5사 사장님 사이트 바로가기 ---------- */
+.site-shortcuts {
+  margin-top: 12px; padding: 12px 12px 10px;
   background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
-  transition: transform 120ms ease-out;
+}
+.site-shortcuts-head { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; font-weight: 800; color: var(--brand); }
+.site-shortcuts-sub { margin: 3px 0 9px; font-size: 11.5px; color: var(--quiet); line-height: 1.4; }
+.site-list { display: grid; gap: 6px; }
+.site-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 48px; padding: 7px 12px; text-decoration: none; color: var(--text);
+  background: var(--fill); border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px transparent;
+  transition: transform 120ms ease-out, background-color 120ms ease-out, box-shadow 120ms ease-out;
 }
 .site-link:active { transform: scale(0.985); }
-.site-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.site-left > div { min-width: 0; }
-.site-name { display: block; font-size: 14px; font-weight: 800; line-height: 1.3; }
-.site-sub { display: block; font-size: 11.5px; color: var(--quiet); margin-top: 1px; line-height: 1.35; }
-.site-arrow { flex: none; font-size: 16px; color: var(--quiet); }
+.site-link.on { background: var(--pbg, var(--brand-bg)); box-shadow: inset 0 0 0 1.5px var(--pc, var(--brand)); }
+.site-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.site-name { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.3; min-width: 0; }
+.site-right { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.site-badge {
+  display: none; padding: 3px 8px; border-radius: 999px; background: var(--card); color: var(--text);
+  box-shadow: inset 0 0 0 1.2px var(--pc, var(--brand)); font-size: 10.5px; font-weight: 800; line-height: 1.3; white-space: nowrap;
+}
+.site-link.on .site-badge { display: inline-block; }
+.site-arrow { flex: none; font-size: 15px; color: var(--quiet); }
 
 /* ---------- 주의 배너 ---------- */
 .warn-banner {
@@ -713,16 +727,32 @@ body.font-large .bar-val, body.font-large .bar-label { font-size: 13px; }
       <span id="copyBtnLabel">답글 복사하기</span>
     </button>
 
-    <a class="site-link" id="siteLink" href="https://self.baemin.com/" target="_blank" rel="noopener noreferrer">
-      <span class="site-left">
-        <span class="dot pl-baemin" id="siteDot"></span>
-        <div>
-          <span class="site-name" id="siteName">배민셀프서비스 열기</span>
-          <span class="site-sub">리뷰 답글은 사장님 사이트에서 붙여넣으면 돼요</span>
-        </div>
-      </span>
-      <span class="site-arrow" aria-hidden="true">↗</span>
-    </a>
+    <div class="site-shortcuts" id="siteShortcuts">
+      <p class="site-shortcuts-head">사장님 사이트 바로 열기</p>
+      <p class="site-shortcuts-sub">리뷰 답글은 해당 사이트에서 붙여넣으면 돼요</p>
+      <div class="site-list" id="siteList" role="group" aria-label="배달 5사 사장님 사이트 바로가기">
+        <a class="site-link pl-baemin" data-app="baemin" href="https://self.baemin.com/" target="_blank" rel="noopener noreferrer">
+          <span class="site-left"><span class="dot"></span><span class="site-name">배민셀프서비스 열기</span></span>
+          <span class="site-right"><span class="site-badge">선택 중</span><span class="site-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="site-link pl-coupang" data-app="coupang" href="https://store.coupangeats.com/" target="_blank" rel="noopener noreferrer">
+          <span class="site-left"><span class="dot"></span><span class="site-name">쿠팡이츠 사장님포털 열기</span></span>
+          <span class="site-right"><span class="site-badge">선택 중</span><span class="site-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="site-link pl-yogiyo" data-app="yogiyo" href="https://ceo.yogiyo.co.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="site-left"><span class="dot"></span><span class="site-name">요기요 사장님사이트 열기</span></span>
+          <span class="site-right"><span class="site-badge">선택 중</span><span class="site-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="site-link pl-meokgaebi" data-app="meokgaebi" href="https://newboss.mukkebi.com/" target="_blank" rel="noopener noreferrer">
+          <span class="site-left"><span class="dot"></span><span class="site-name">먹깨비 사장님사이트 열기</span></span>
+          <span class="site-right"><span class="site-badge">선택 중</span><span class="site-arrow" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="site-link pl-ddangyo" data-app="ddangyo" href="https://boss.ddangyo.com/" target="_blank" rel="noopener noreferrer">
+          <span class="site-left"><span class="dot"></span><span class="site-name">땡겨요 사장님라운지 열기</span></span>
+          <span class="site-right"><span class="site-badge">선택 중</span><span class="site-arrow" aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </div>
   </section>
 
   <!-- ============ 2. 문구 ============ -->
@@ -2407,7 +2437,7 @@ body.font-large .bar-val, body.font-large .bar-label { font-size: 13px; }
   var queueList = $('queueList'), queueNextBtn = $('queueNextBtn'), queueClearBtn = $('queueClearBtn');
   var draftBox = $('draftBox'), variantNote = $('variantNote'), draftCount = $('draftCount'), variantBtn = $('variantBtn'), safetyChips = $('safetyChips');
   var copyBtn = $('copyBtn'), copyBtnLabel = $('copyBtnLabel');
-  var siteLink = $('siteLink'), siteDot = $('siteDot'), siteName = $('siteName');
+  var siteList = $('siteList');
   var tplMenuInput = $('tplMenuInput'), tplSearch = $('tplSearch'), tplToneSel = $('tplToneSel'), tplSitSel = $('tplSitSel');
   var tplFavBtn = $('tplFavBtn'), tplSortChips = $('tplSortChips');
   var tplList = $('tplList'), tplAddBtn = $('tplAddBtn'), tplResetBtn = $('tplResetBtn'), tplCount = $('tplCount');
@@ -2826,10 +2856,15 @@ body.font-large .bar-val, body.font-large .bar-label { font-size: 13px; }
   }
 
   function renderSite() {
-    var a = findApp(state.app);
-    siteLink.setAttribute('href', a.site);
-    siteDot.className = 'dot pl-' + a.id;
-    siteName.textContent = a.siteName;
+    if (!siteList) return;
+    var cur = findApp(state.app).id;
+    var links = siteList.querySelectorAll('.site-link');
+    for (var i = 0; i < links.length; i++) {
+      var on = links[i].getAttribute('data-app') === cur;
+      links[i].classList.toggle('on', on);
+      if (on) links[i].setAttribute('aria-current', 'true');
+      else links[i].removeAttribute('aria-current');
+    }
   }
 
   /* ---------- 대기열 ---------- */
