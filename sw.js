@@ -1,7 +1,8 @@
-/* 마선생얼큰국밥 리뷰 답글 도우미 - 오프라인 열기 도우미
+/* 마선생얼큰국밥 리뷰 답글 도우미 - 오프라인 열기 도우미 (2.0)
  * 같은 폴더 기준 상대 경로(./)만 사용해 GitHub Pages 하위 주소에서도 동작합니다.
  */
-var CACHE_NAME = 'msgukbap-review-free-v1';
+var CACHE_NAME = 'msgukbap-review-free-v2';
+var OLD_CACHE_PREFIX = 'msgukbap-review-free-';
 var ASSETS = [
   './',
   './index.html',
@@ -24,7 +25,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (k) {
-        return k !== CACHE_NAME;
+        return k !== CACHE_NAME && k.indexOf(OLD_CACHE_PREFIX) === 0;
       }).map(function (k) {
         return caches.delete(k);
       }));
